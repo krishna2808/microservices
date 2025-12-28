@@ -62,51 +62,29 @@ git clone https://github.com/krishna2808/microservices.git
 cd microservices
 ```
 
-2. Create virtual environments and install requirements for each service:
+2. Create virtual environments and install requirements:
 
-### Auth Service
+### Create virtual environments and install requirements
 
 ```bash
-cd auth_service
 python -m venv venv
 source venv/bin/activate      # Linux/macOS
 venv\Scripts\activate         # Windows
 pip install -r requirements.txt
+cd auth_service
+
 deactivate
 cd ..
 ```
 
-### Order Service
-
-```bash
-cd order_service
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-deactivate
-cd ..
-```
-
-### Payment Service
-
-```bash
-cd payment_service
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-deactivate
-cd ..
-```
-
----
 
 ## Run Development Servers
 
 ### 1️⃣ Auth Service
 
 ```bash
-cd auth_service
 source venv/bin/activate
+cd auth_service
 python manage.py makemigrations
 python manage.py migrate
 python manage.py runserver 8001
@@ -115,8 +93,8 @@ python manage.py runserver 8001
 ### 2️⃣ Order Service
 
 ```bash
-cd order_service
 source venv/bin/activate
+cd order_service
 python manage.py makemigrations
 python manage.py migrate
 python manage.py runserver 8002
@@ -125,11 +103,20 @@ python manage.py runserver 8002
 ### 3️⃣ Payment Service
 
 ```bash
-cd payment_service
 source venv/bin/activate
+cd payment_service
 python manage.py makemigrations
 python manage.py migrate
 python manage.py runserver 8003
+```
+
+### Start payment consumer
+
+```bash
+source venv/bin/activate
+cd payment_service
+python manage.py consume_payments
+
 ```
 
 > Services communicate via HTTP:
@@ -138,31 +125,7 @@ python manage.py runserver 8003
 > * Order: `http://localhost:8002`
 > * Payment: `http://localhost:8003`
 
----
 
-## Migrate Databases (Per Service)
-
-Each service has its own database (SQLite by default for local setup):
-
-```bash
-# Auth Service
-cd auth_service
-source venv/bin/activate
-python manage.py makemigrations
-python manage.py migrate
-
-# Order Service
-cd order_service
-source venv/bin/activate
-python manage.py makemigrations
-python manage.py migrate
-
-# Payment Service
-cd payment_service
-source venv/bin/activate
-python manage.py makemigrations
-python manage.py migrate
-```
 
 ---
 
@@ -212,29 +175,8 @@ Response:
 
 ---
 
-### 3️⃣ Payment Service – Process Payment
+### 3️⃣ Show Consumer Process Payment
 
-```http
-POST http://localhost:8003/api/pay/
-Content-Type: application/json
-
-{
-  "order_id": 1,
-  "amount": 500
-}
-```
-
-Response:
-
-```json
-{
-  "message": "Payment successful",
-  "order_id": 1,
-  "amount": 500
-}
-```
-
----
 
 ## Notes
 
@@ -243,27 +185,6 @@ Response:
 * No ForeignKey across services; only **IDs**
 * You can test using Postman, cURL, or browser
 
----
 
-### Shortcut Commands
-
-```bash
-# Auth service
-cd auth_service
-source venv/bin/activate
-python manage.py runserver 8001
-
-# Order service
-cd order_service
-source venv/bin/activate
-python manage.py runserver 8002
-
-# Payment service
-cd payment_service
-source venv/bin/activate
-python manage.py runserver 8003
-```
-
----
 
 
